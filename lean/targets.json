@@ -9,5 +9,34 @@
   "harness_revision": "84009d86218d9cbd7ae39fa138402d8f2b212e07",
   "repository": "lean4human/L4H-20261213-232047-C3C8-OddCycleRamseyNumbersGrowSlowerThanTriangleRamsey",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "881c5781bd0eb3a21ab073c23a21220bde7833c7d89a98709291e58b7fa322f6",
+      "source": {
+        "revision": "978727ed82c7522fe2e44647d079478ab5a22de7",
+        "path": "README.md",
+        "sha256": "12ffb27f763e598b078e3b11c87df46c4d9c8b2614adb079b3d00f3004c0c665",
+        "authors": [
+          "Paul Erdős",
+          "Ronald L. Graham"
+        ],
+        "locator": "Section 5, printed page 525 after Theorem 8, and Section 6, item (v), printed page 526.",
+        "prior_credit": "Bondy and Erdős and Erdős and Graham established classical bounds. Day and Johnson improved the fixed-length lower bound. Jenssen and Skokan determined the exact value for sufficiently long cycles at fixed colour count. The odd-cycle upper bound of Axenovich, Cames van Batenburg, Janzer, Michel and Rundström and the triangle lower bound of OpenAI together prove the limit for odd cycles of length at least nine. The five-cycle and seven-cycle cases remain open in the sources reviewed. Formal Conjectures records the general statement and the five-cycle instance."
+      },
+      "reading": {
+        "en": {
+          "statement": "For every fixed integer $n\\ge 2$, prove that the ratio of the $k$-colour Ramsey number of the cycle $C_{2n+1}$ to that of the triangle $K_3$ tends to zero as the number of colours $k$ grows. That is,\n\n$$\\lim_{k\\to\\infty}\\frac{R_k(C_{2n+1})}{R_k(K_3)}=0.$$",
+          "title": "Erdős–Graham conjecture on multicolour Ramsey numbers of odd cycles and triangles",
+          "value": "This conjecture compares the growth of two Ramsey thresholds as the number of edge colours grows. Formalizing the comparison fixes the length of the odd cycle before taking the limit and gives a single target for proving or refuting the full conjecture."
+        },
+        "zh": {
+          "statement": "对每个固定的整数 $n\\ge 2$，证明随着颜色数 $k$ 增大，奇圈 $C_{2n+1}$ 与三角形 $K_3$ 的 $k$ 色 Ramsey 数之比趋于零，即\n\n$$\\lim_{k\\to\\infty}\\frac{R_k(C_{2n+1})}{R_k(K_3)}=0.$$",
+          "title": "Erdős–Graham 关于奇圈与三角形多色 Ramsey 数之比的猜想",
+          "value": "该猜想比较边染色所用颜色数增大时两种 Ramsey 阈值的增长速度。形式化先固定奇圈长度，再对颜色数取极限，从而为证明或否证整个猜想提供统一的命题。"
+        }
+      }
+    }
+  }
 }
