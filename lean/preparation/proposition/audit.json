@@ -1,0 +1,133 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "n=2 给五圈，n=3 给七圈。n=1 给三角形自比，其比值为一，原文下界将它排除。",
+      "clause": "en-n",
+      "conclusion": "整个目标要求所有固定半圈长参数都成立，证明其中任意有限组正例无法证明全称命题。",
+      "definitions": "题面的整数 n 一旦满足 n≥2，便与 Lean 中满足同一不等式的自然数一一对应。",
+      "dependencies": "这里只依赖自然数次序和第 13 行的蕴含。k 的绑定在函数内部，不会捕获外层参数 n。",
+      "hypotheses": "二是原文给出的含等号下界。每个符合下界的 n 各自有一个极限断言。",
+      "nonvacuity": "n=2、3 都满足前件。Lean 的蕴含式在这两个尚待研究的情形中都要给出真实的收敛结论。",
+      "quantifiers": "外层全称量词遍历所有自然数 n，并在选定其中一个 n 后进入对颜色数 k 的极限。",
+      "scope_and_credit": "1975 年第 525 页与第 526 页都有 n≥2。Axenovich 等与 OpenAI 的合用结论覆盖固定 n≥4。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "最短允许圈长为五，七也在范围内。三圈会使分子等于分母，故 n=1 排除。",
+      "clause": "zh-n",
+      "conclusion": "全称的正向主张同时包括五圈、七圈和其后所有奇圈各自的比值极限。",
+      "definitions": "满足 n≥2 的中文整数可直接视作 Lean 的 ℕ 元素，算得的圈长仍为同一整数 2n+1。",
+      "dependencies": "Lean 第 13 行绑定 n，第 14 行的函数只绑定 k。两个作用域确定了固定圈长的读法。",
+      "hypotheses": "条件只要求 n≥2，未增加奇圈长随颜色数增长或圈长充分大的条件。",
+      "nonvacuity": "五圈和七圈都对应可代入的 n，无法靠 n 的类型或下界使待证部分成为真空。",
+      "quantifiers": "中文的“每个固定”对应先取任意自然数 n，再对 k 判断收敛，尾阈值可以依赖 n。",
+      "scope_and_credit": "中文与 1975 年印刷页 525 和 526 的 n≥2 一致，后续两个估计没有为五圈和七圈给出收敛。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "分母对 k≥1 至少为三。k=1 的分母为三，分子为圈的顶点数，有限初值不影响收敛。",
+      "clause": "en-ratio",
+      "conclusion": "Tendsto 的目标滤子 𝓝 0 表示实数比值收敛至零。公式的分子、分母和极限方向都与原问一致。",
+      "definitions": "分子为奇圈的 Ramsey 数，分母为同一个 k 的三角形 Ramsey 数。两项各自转为 ℝ 后相除。",
+      "dependencies": "atTop 对应自然数趋于无穷，𝓝 0 对应实数零的邻域。显式的 ℝ 强制避免自然数整除。",
+      "hypotheses": "k 表示正整数颜色数。自然数的 atTop 只看尾部，忽略 k=0 即恢复正整数索引。",
+      "nonvacuity": "有限 Ramsey 定理保证两项有限，分母严格为正。实数除法因而表达真实阈值比。",
+      "quantifiers": "固定 n 后，对每个正实数 ε，有一个可依赖 n、ε 的 K，使每个 k≥K 的比值小于 ε。",
+      "scope_and_credit": "1975 年第 525 页明确写 k→∞。第 526 页随后提及的指数上界问题有自己的命题。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "允许的首个 k 为一，Lean 多出的零索引是单个有限初值。所有正 k 的分母都严格为正。",
+      "clause": "zh-ratio",
+      "conclusion": "实数比值在 𝓝 0 收敛正是中文的“趋于零”。否证方向是整个 wishpool_target_prop 的否定。",
+      "definitions": "中文展示式的分子和分母各用一次同一颜色数 k。Lean 分别将两个自然数 Ramsey 值嵌入实数。",
+      "dependencies": "实数的滤子极限来自 Mathlib 的 Filter 与 Topology。固定的 KaTeX 渲染保留了 k→∞ 下标和分式次序。",
+      "hypotheses": "原问按固定圈长取 k 的尾部。Lean 的 atTop 允许任取最终阈值大于等于一。",
+      "nonvacuity": "例如 k=1 时每条边颜色相同，五圈和三角形的有限阈值分别为五和三，故定义计算的是实质性对象。",
+      "quantifiers": "颜色数 k 的极限在全称 n 的作用域内。否证可给一个固定 n≥2，使比值在任意远的尾部仍至少达到同一个正阈值。",
+      "scope_and_credit": "1975 年论文的比值是本项的全部目标。1981 年式（11）中的最大避让记号与所固定的版本应按各自定义读。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "k=1 允许唯一常值染色。所有 N 小于 G 的顶点数时，任何颜色类都没有足够顶点供注入。",
+      "clause": "en-threshold",
+      "conclusion": "所取最小阶数保证任何着色至少有一个颜色类包含 G，正合 1975 年引言的 r(G;k)。",
+      "definitions": "TopEdgeLabeling 是完全图无向边集到 Fin k 的函数。sInf 取所有强制阶数构成的自然数集合的最小值。",
+      "dependencies": "使用 Mathlib 的 TopEdgeLabeling 图边标记、IsContained 普通子图及自然数 sInf。这里的非空由有限 Ramsey 定理保证。",
+      "hypotheses": "G 为有限简单图，k 为正。Fin N 标记宿主顶点，任意有限图的顶点可重标成 Fin m。",
+      "nonvacuity": "有限多色完全图 Ramsey 定理给出一个必含单色 K_m 的 N，单色 K_m 含同阶 G，因此有效 N 集合非空。",
+      "quantifiers": "对每个候选阶数 N 量化所有着色，再为每个着色量化存在的颜色及拷贝。颜色和拷贝可随该着色变化。",
+      "scope_and_credit": "1975 年第 1 节用最小强制阶数。1981 年对照引文适用的是最大可避阶数，等于该最小值减一。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "在少于 G 阶数的宿主上可以常值着色但找不到注入。达到 Ramsey 界时每种合法着色都有见证。",
+      "clause": "zh-threshold",
+      "conclusion": "sInf 所得值是在完全图上强制出现单色 G 的最低阶数，保留了题面提出的极小性。",
+      "definitions": "题面用 m 标记宿主阶数，对应 Lean 集合绑定变量 N。Lean 定义的隐式 m 则表示目标图的顶点数。",
+      "dependencies": "原论文引言也以有限 Ramsey 定理保证阈值存在。Lean 的类型只给定义，非空事实可由同一数学理由确立。",
+      "hypotheses": "颜色种数为正，有限简单图按有限顶点集表示。Fin k 的标签允许空颜色类，符合题面的“可用”。",
+      "nonvacuity": "有限多色 Ramsey 定理保证存在使每个着色均含单色同阶完全图的宿主，故自然数集合的最小值可取。",
+      "quantifiers": "中文“任意”对应 ∀ colouring，“总含有一个”位于该全称量词内，对应存在一种颜色及该颜色的拷贝。",
+      "scope_and_credit": "中文和英文的阈值语义与原文引言一致。后来的奇圈上界和三角形下界也采用同一最小强制阶数。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "一色完全图在至少五个顶点时含五圈普通子图，即使圈上的弦也存在于同一个颜色图中。",
+      "clause": "en-copy",
+      "conclusion": "同一个标签见证 G 的所有边均为单色。目标图的非边无需映为颜色图中的非边。",
+      "definitions": "labelGraph 保留指定颜色的边。IsContained 是存在保邻接的注入，等价于存在普通子图同构。",
+      "dependencies": "Mathlib 的 Copy.lean 把 IsContained 定义为 Nonempty (Copy A B)，EdgeLabeling.lean 给出颜色类图。",
+      "hypotheses": "完整宿主图的边可任意标记。对拷贝只要求目标图的边存在于所选颜色图。",
+      "nonvacuity": "注入要求拷贝的顶点互异，排除了用原图中少量顶点反复走动作为长奇圈的见证。",
+      "quantifiers": "给定一个着色后存在一个颜色和一个从 G 到该颜色图的拷贝，全部目标边都由该同一颜色见证。",
+      "scope_and_credit": "原文第 1 节用 isomorphic subgraph。2025 年奇圈上界对同一种单色普通子图计数。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "完全图中的五圈允许弦，故此处用普通子图保持 k=1 时 R₁(C₅)=5 的阈值。",
+      "clause": "zh-copy",
+      "conclusion": "Lean 的 G.IsContained 从左到右表示在右侧颜色图里找到左侧 G，方向与中文一致。",
+      "definitions": "颜色图的边恰为具有该标签的无向边。保邻接的注入可将 G 的边像选成该颜色中的子图。",
+      "dependencies": "依赖 IsContained 的 injective homomorphism 语义及 labelGraph 对边标签的定义。",
+      "hypotheses": "这里的同构对象是单色子图。弦或其他额外的同色边没有被要求缺失。",
+      "nonvacuity": "顶点必须互异，每条 G 的边都需要真实的同色边，因而不是仅有颜色标签即可成立。",
+      "quantifiers": "对前面任取的着色，存在颜色 c，随后存在从有限图 G 到该颜色图的保邻接注入。",
+      "scope_and_credit": "1975 年原文要求至少一个颜色类含有同构于 G 的子图。1981 年的避让表述用的是同一子图关系。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n=2 时有五个顶点的一圈，n=3 时有七个顶点的一圈。三圈恰好与三顶点完全图一致。",
+      "clause": "en-graphs",
+      "conclusion": "第一个 Ramsey 值以奇圈为目标图，第二个以完全三顶点图为目标图，次序与英文相同。",
+      "definitions": "cycleGraph 在 Fin (2n+1) 上令模循环相邻的顶点相接，completeGraph (Fin 3) 含三对不同顶点的边。",
+      "dependencies": "依赖 Mathlib 的 SimpleGraph.cycleGraph 和 completeGraph。cycleGraph_three_eq_top 将原文 C₃ 接到 K₃。",
+      "hypotheses": "n≥2 保证圈长为奇数且至少为五。三角形是固定参照图，阶数不随 n 或 k 改变。",
+      "nonvacuity": "图的顶点类型分别拥有 2n+1 和三个元素。cycleGraph 的零或一顶点特例在此不会被选中。",
+      "quantifiers": "每次先固定 n，随后分子分母在同一个任取的 k 处计算，无需分别取不同的颜色数。",
+      "scope_and_credit": "1975 年用 C₃ 作分母，固定 Formal Conjectures 用 K₃，并在第 61–65 行给出两种写法等值。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "最小允许的两个 n 分别得到五圈与七圈，分母对两例都是同一个三角形 Ramsey 函数。",
+      "clause": "zh-graphs",
+      "conclusion": "Lean 实数商的分子对应 cycleGraph，分母对应 completeGraph。中文公式的排列完全相同。",
+      "definitions": "C 的下标 2n+1 是圈长。K 的下标 3 是完全图阶数，因此是原论文分母所写的三圈。",
+      "dependencies": "依赖 Mathlib 的模循环邻接和完全图邻接。两图变成普通单色子图时复用同一个阈值定义。",
+      "hypotheses": "n 自然且至少为二，故使用的是通常的简单奇圈，图的结构无额外条件。",
+      "nonvacuity": "每个允许的圈都有至少五个不同顶点。三角形恰有三个顶点且每对不同顶点相邻。",
+      "quantifiers": "先任选一个符合下界的 n。同一个 k 用来计算该奇圈和固定三角形的多色阈值。",
+      "scope_and_credit": "原文记作 C₂ₙ₊₁ 和 C₃。固定上游的等值辅助引理佐证 C₃ 到 K₃ 的记号转换。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "16082feb6e4524b2f3bccbc7aa6498a864671989ecbca251d5d51b2dae37093e",
+  "repository": "lean4human/L4H-20261213-232047-C3C8-OddCycleRamseyNumbersGrowSlowerThanTriangleRamsey",
+  "reviewer_operation": "site-review-djhM9LqtiGDxudPjWxmvtj8uNQRIca_lOEsIqV9nfvw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "1975 年扫描印刷页 525 在定理 8 后用“It is probably true that”提出该比值，印刷页 526 第（v）项用“Is it true that”重述。两处图像均明确圈长参数 n≥2，并令颜色数 k→∞。第 1 节定义同一有限图的最小强制阶数。1981 年第 12 页式（11）采用最大避让阶数，而且下标印为 n→∞。冻结稿以 1975 年两处明确记载为准。Lean 正命题即对每个允许的固定 n 证明原比值极限，其否定可由一个固定 n 上的非收敛给出。第（v）项随后提及的指数上界是另一命题。后续来源的范围为九圈及以上，完整原问仍涵盖五圈和七圈。",
+  "source_digest": "7966ffe9b3b41b2f2277300a285961b8c5d5dd151cdd7ac36a9a523cf5a68b08",
+  "target_id": "proposition"
+}

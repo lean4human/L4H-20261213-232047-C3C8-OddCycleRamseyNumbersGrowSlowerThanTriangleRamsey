@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "881c5781bd0eb3a21ab073c23a21220bde7833c7d89a98709291e58b7fa322f6",
-      "source": {
-        "revision": "26931c54f1857cc9011791b00c46852b1eefd378",
-        "path": "README.md",
-        "sha256": "7966ffe9b3b41b2f2277300a285961b8c5d5dd151cdd7ac36a9a523cf5a68b08",
-        "authors": [
-          "Paul Erdős",
-          "Ronald L. Graham"
-        ],
-        "locator": "Section 5, printed page 525 after Theorem 8, and Section 6, item (v), printed page 526.",
-        "prior_credit": "Bondy and Erdős and Erdős and Graham established classical bounds. Day and Johnson improved the fixed-length lower bound. Jenssen and Skokan determined the exact value for sufficiently long cycles at fixed colour count. The odd-cycle upper bound of Axenovich, Cames van Batenburg, Janzer, Michel and Rundström and the triangle lower bound of OpenAI together prove the limit for odd cycles of length at least nine. The five-cycle and seven-cycle cases remain open in the sources reviewed. Formal Conjectures records the general statement and the five-cycle instance."
-      },
       "reading": {
         "en": {
           "statement": "For every fixed integer $n\\ge 2$, prove that the ratio of the $k$-colour Ramsey number of the cycle $C_{2n+1}$ to that of the triangle $K_3$ tends to zero as the number of colours $k$ grows. That is,\n\n$$\\lim_{k\\to\\infty}\\frac{R_k(C_{2n+1})}{R_k(K_3)}=0.$$",
@@ -36,7 +23,44 @@
           "title": "Erdős–Graham 关于奇圈与三角形多色 Ramsey 数之比的猜想",
           "value": "该猜想比较边染色所用颜色数增大时两种 Ramsey 阈值的增长速度。形式化先固定奇圈长度，再对颜色数取极限，从而为证明或否证整个猜想提供统一的命题。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "n=2 对应五圈，n=3 对应七圈，三圈自比由 n≥2 排除。k=0 是有限初值，k≥1 的分母至少为三。",
+        "correspondence": {
+          "conclusion": "所登记正命题要求全部允许的固定 n 的实数比值在 k→∞ 时趋于零。其否定意味着存在一个允许的 n，且比值对于某个正阈值在任意远的尾部仍达到该阈值。",
+          "correspondence": "英文和中文的题名、题面、定义及来源与 revision 3 的管理内容逐字核对。两版本各 6 处题面公式、9 处假设公式均由指定 KaTeX 0.19.1 渲染，分式、下标、大小关系和趋近变量与 Lean 一致。",
+          "definitions": "对每个 Fin N 上的完全图边标记，存在一个 Fin k 标签，其颜色图含目标图的保边注入。自然数 sInf 给出最小强制阶数。C₃ 和三顶点完全图相同。",
+          "hypotheses": "任取固定自然数 n≥2，颜色数 k 在正整数尾部增长，两项用同一个 k。原文数学结构为有限简单图和普通子图。",
+          "reviewer": "site-review-djhM9LqtiGDxudPjWxmvtj8uNQRIca_lOEsIqV9nfvw",
+          "scope": "本题完整收录第（v）项直接问出的比值猜想。相邻关于 log r 除以 k 是否有界的陈述属于另一命题。已核外部成果经比较得到固定 n≥4 的正向部分答案。",
+          "source_statement": "以 Erdős 与 Graham 1975 年论文第 5 节定理 8 后和第 6 节第（v）项为正文，核对 1975 年 Rényi 扫描的印刷页 525、526，以及第 1 节最小强制阶数定义。"
+        },
+        "dependencies": "冻结目标直接导入 Mathlib。审查按已固定的 EdgeLabeling、Copy 和 CycleGraph 定义做文本语义核对。Formal Conjectures 的对应目标与 OpenAI 的分母估计用于比对和文献归功。",
+        "domains": "n、k、顶点数和阈值在自然数中，标签和顶点以 Fin 表示。比值和极限在实数中。对正 k 上的陈述与对全体自然数取 atTop 的陈述等价。",
+        "evidence": {
+          "audit_sha256": "8604ec7fb3a2fa057113581f7d5fc24daf5c22d2122a51fb9094f7118b70fec6",
+          "owner_pull_request": 1,
+          "proposal_sha256": "16082feb6e4524b2f3bccbc7aa6498a864671989ecbca251d5d51b2dae37093e"
+        },
+        "nonvacuity": "有限多色 Ramsey 定理保证强制阶数集合非空。对任何小于目标顶点数的阶数，常值染色存在而保边注入不存在，故两项都有真实的正整数最小值。",
+        "preparer": "site-publication-26931c54f1857cc9011791b00c46852b1eefd378",
+        "reviewer": "site-review-djhM9LqtiGDxudPjWxmvtj8uNQRIca_lOEsIqV9nfvw",
+        "source_sha256": "7966ffe9b3b41b2f2277300a285961b8c5d5dd151cdd7ac36a9a523cf5a68b08",
+        "target_digest": "881c5781bd0eb3a21ab073c23a21220bde7833c7d89a98709291e58b7fa322f6"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős",
+          "Ronald L. Graham"
+        ],
+        "locator": "Section 5, printed page 525 after Theorem 8, and Section 6, item (v), printed page 526.",
+        "path": "README.md",
+        "prior_credit": "Bondy and Erdős and Erdős and Graham established classical bounds. Day and Johnson improved the fixed-length lower bound. Jenssen and Skokan determined the exact value for sufficiently long cycles at fixed colour count. The odd-cycle upper bound of Axenovich, Cames van Batenburg, Janzer, Michel and Rundström and the triangle lower bound of OpenAI together prove the limit for odd cycles of length at least nine. The five-cycle and seven-cycle cases remain open in the sources reviewed. Formal Conjectures records the general statement and the five-cycle instance.",
+        "revision": "26931c54f1857cc9011791b00c46852b1eefd378",
+        "sha256": "7966ffe9b3b41b2f2277300a285961b8c5d5dd151cdd7ac36a9a523cf5a68b08"
+      },
+      "state": "ready",
+      "target_digest": "881c5781bd0eb3a21ab073c23a21220bde7833c7d89a98709291e58b7fa322f6"
     }
   }
 }
